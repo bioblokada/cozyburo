@@ -36,7 +36,7 @@ PROJECTS = [
     dict(slug='apartment', name='Квартира', kind='Жилой интерьер', year='2026',
          address='Москва', folder='квартира',
          cover=37, photos=[37, 38, 31, 22, 42, 2, 5, 14, 19, 24, 27, 43, 17, 33], section='private',
-         press=dict(outlet='Interior+Design', title='Артистичный интерьер для многодетной семьи', url='https://www.interior.ru/place/23175-artistichnii-interier-dlya-mnogodetnoi-semii-proekt-eleni-drumlevich.html')),
+         press=dict(outlet='Interior+Design', image='interior-design.jpg', title='Артистичный интерьер для многодетной семьи', url='https://www.interior.ru/place/23175-artistichnii-interier-dlya-mnogodetnoi-semii-proekt-eleni-drumlevich.html')),
 ]
 
 # Объекты без фото — только строкой
