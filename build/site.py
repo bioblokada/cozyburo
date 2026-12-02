@@ -111,6 +111,12 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;display:flex;justify
 .phead{position:relative}
 .phead .sub{font:italic 300 clamp(26px,3.4vw,44px)/1.1 var(--serif);margin-top:18px;opacity:.85}
 .phead h1 i{font-style:italic;opacity:.8}
+.phead .press{display:inline-flex;align-items:baseline;gap:10px;margin-top:26px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:400 11px/1.6 var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.8;transition:opacity .3s}
+.phead .press:hover{opacity:1}
+.phead .press b{font-weight:600}
+.phead .press i{font:italic 400 17px/1.3 var(--serif);letter-spacing:0;text-transform:none}
+.phead .press:after{content:'→';font-family:var(--serif)}
+.card .m a{opacity:1;text-decoration:underline;text-underline-offset:3px}
 .phead .meta{display:flex;flex-wrap:wrap;gap:8px 28px;width:max-content;max-width:100%;margin-top:22px;font:400 11px/1.6 var(--sans);letter-spacing:.18em;text-transform:uppercase;opacity:.6}
 .phead .desc{margin-top:30px;max-width:62ch;font-weight:300;font-size:clamp(15px,1.25vw,17px);line-height:1.75;opacity:.86}
 .lead{aspect-ratio:16/9;overflow:hidden;background:#1a1613}
@@ -186,9 +192,11 @@ def card(p):
                 '<div class="ov"><i>Эксклюзивная публикация в журнале</i><b>Interior+Design</b><span>Скоро покажем</span></div></div>'
                 '<div class="t">%s<span class="y">%s</span></div><div class="m">%s</div></div>') % (
             p['slug'], esc(full_name(p)), title_html(p), esc(p['year']), esc(meta))
+    if p.get('press'):
+        meta += ' · Публикация в %s' % esc(p['press']['outlet'])
     return ('<a class="card" href="p/%s.html"><div class="ph"><img data-src="img/%s/cover-m.jpg" alt="%s" width="960" height="640"></div>'
             '<div class="t">%s<span class="y">%s</span></div><div class="m">%s</div></a>') % (
-        p['slug'], p['slug'], esc(full_name(p)), title_html(p), esc(p['year']), esc(meta))
+        p['slug'], p['slug'], esc(full_name(p)), title_html(p), esc(p['year']), meta)
 
 def build_index():
     com = [p for p in PROJECTS if p['section'] == 'commercial']
@@ -247,12 +255,12 @@ def build_project(p, prev, nxt):
     for it in items[1:]:
         gal += '<a href="../img/%s/%02d.jpg" data-w="%d" data-h="%d"><img data-src="../img/%s/%02d-s.jpg" width="%d" height="%d" alt="%s"></a>' % (
             p['slug'], it['i'], it['w'], it['h'], p['slug'], it['i'], it['w'], it['h'], esc(name))
-    h += """<main class="wrap"><div class="phead"><a class="back" href="../#projects">← Все проекты</a><div class="idb%s">%s%s<div class="meta">%s</div></div><!--desc--></div>
+    h += """<main class="wrap"><div class="phead"><a class="back" href="../#projects">← Все проекты</a><div class="idb%s">%s%s<div class="meta">%s</div></div>%s<!--desc--></div>
 <a class="lead" href="../img/%s/00.jpg"><img src="../img/%s/00.jpg" alt="%s"></a>
 <div class="gal">%s</div>
 <div class="pn">%s%s</div></main>
 <div class="lb" id="lb"><button class="x" aria-label="Закрыть">×</button><button class="p" aria-label="Назад">‹</button><button class="nx" aria-label="Вперёд">›</button><img alt=""><div class="c" id="lbc"></div></div>
-%s""" % ((' haslogo' if p.get('logo') else ''), (('<img class="logo" src="../img/logo/%s.png" alt="%s">' % (p['logo'], esc(name))) + (('<div class="sub">%s</div>' % esc(p['sub'])) if p.get('sub') else '')) if p.get('logo') else '', title_html(p, 'h1'), meta, p['slug'], p['slug'], esc(name), gal,
+%s""" % ((' haslogo' if p.get('logo') else ''), (('<img class="logo" src="../img/logo/%s.png" alt="%s">' % (p['logo'], esc(name))) + (('<div class="sub">%s</div>' % esc(p['sub'])) if p.get('sub') else '')) if p.get('logo') else '', title_html(p, 'h1'), meta, (('<a class="press" href="%s" target="_blank" rel="noopener"><b>%s</b><i>«%s»</i></a>' % (p['press']['url'], esc(p['press']['outlet']), esc(p['press']['title']))) if p.get('press') else ''), p['slug'], p['slug'], esc(name), gal,
          '<a href="%s.html"><small>Предыдущий</small><span>%s</span></a>' % (prev['slug'], esc(full_name(prev))) if prev else '',
          '<a class="next" href="%s.html"><small>Следующий</small><span>%s</span></a>' % (nxt['slug'], esc(full_name(nxt))) if nxt else '',
          CONTACTS)
