@@ -30,7 +30,7 @@ PROJECTS = [
     dict(slug='shashlychnaya-paveletskaya', name='Горбуфет Шашлычная', logo='shashlychnaya', sub='Павелецкая', kind='Шашлычная', year='2025',
          address='Новокузнецкая, 39', folder='Павелецкая',
          cover=6, photos=[6, 2, 7, 0, 5, 8, 11, 1, 3, 4, 9, 12, 10], section='commercial', warm=True),
-    dict(slug='loza-i-lazanya', name='Лоза и Лазанья', logo='loza-i-lazanya', kind='Итальянский ресторан', year='2026',
+    dict(slug='loza-i-lazanya', name='Лоза и Лазанья', logo='loza-i-lazanya', kind='Итальянский ресторан с кубанским характером', year='2026',
          address='Винный город «Белый Мыс»', folder='Лоза',
          cover=9, photos=[9, 11, 0, 7, 8, 4, 6, 1, 2, 5, 10, 3], section='commercial'),
     dict(slug='apartment', name='Квартира', kind='Жилой интерьер', year='2026',
